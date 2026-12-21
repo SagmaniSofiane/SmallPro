@@ -1,11 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Morning</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Segoe UI',sans-serif;
+    background: linear-gradient(180deg,#FFE8A3 0%, #FFC9A3 35%, #FF9E9E 70%, #A18CD1 100%);
+    overflow:hidden;
+  }
+  .sun{
+    position:absolute;top:12%;left:50%;transform:translateX(-50%);
+    width:140px;height:140px;border-radius:50%;
+    background: radial-gradient(circle, #FFF9C4 0%, #FFEB3B 45%, #FF9800 100%);
+    box-shadow:0 0 80px 30px rgba(255,235,59,.7), 0 0 140px 60px rgba(255,152,0,.4);
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-12px)}}
+  .cloud{
+    position:absolute;background:#fff;border-radius:50px;opacity:.9;
+    filter:blur(1px);
+  }
+  .cloud::after{content:"";position:absolute;background:#fff;width:60px;height:60px;border-radius:50%;top:-30px;left:30px}
+  .c1{width:150px;height:45px;top:18%;left:8%;animation: move 28s linear infinite}
+  .c2{width:110px;height:38px;top:28%;right:10%;animation: move2 22s linear infinite}
+  .c3{width:130px;height:40px;top:8%;right:22%;animation: move 35s linear infinite}
+  @keyframes move{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}
+  @keyframes move2{from{transform:translateX(200px)}to{transform:translateX(-110vw)}}
+  .card{
+    position:relative;z-index:2;text-align:center;
+    background:rgba(255,255,255,.75);
+    backdrop-filter:blur(12px);
+    padding:45px 55px;border-radius:30px;
+    box-shadow:0 20px 50px rgba(0,0,0,.15);
+    animation: pop .8s ease;
+  }
+  @keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+  .emoji{font-size:55px;animation: wave 2s infinite}
+  @keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(15deg)}75%{transform:rotate(-10deg)}}
+  h1{
+    font-size:52px;color:#2D2A4A;letter-spacing:1px;margin:10px 0 5px;
+  }
+  h1 span{
+    background: linear-gradient(90deg,#FF6B6B,#FF9A00,#FFD93D);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  p{color:#666;font-size:18px;margin-top:8px}
+  .date{
+    margin-top:20px;display:inline-block;
+    background:#2D2A4A;color:#fff;
+    padding:9px 20px;border-radius:50px;font-size:14px;letter-spacing:1px;
+  }
+  .btn{
+    margin-top:22px;display:inline-block;
+    background:linear-gradient(90deg,#FF6B6B,#FF9A00);
+    color:#fff;text-decoration:none;
+    padding:12px 28px;border-radius:50px;font-weight:700;
+    box-shadow:0 8px 20px rgba(255,107,107,.4);
+  }
+  .birds{position:absolute;top:22%;left:50%;font-size:28px;letter-spacing:20px;opacity:.7}
+</style>
 </head>
 <body>
-     <h1>Hello world </h1>
+  <div class="sun"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+  <div class="birds">🕊️ 🕊️ 🕊️</div>
+
+  <div class="card">
+    <div class="emoji">☀️</div>
+    <h1>Good <span>Morning</span></h1>
+    <p>نهارك زوين إن شاء الله، بداية جديدة و طاقة إيجابية ✨</p>
+    <div class="date" id="date"></div><br>
+    <a class="btn" href="#" onclick="alert('نهارك مبروك ❤️')">ابدأ يومك ☕</a>
+  </div>
+
+<script>
+  const d = new Date();
+  document.getElementById('date').innerText = d.toLocaleDateString('ar-MA', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+</script>
 </body>
 </html>
